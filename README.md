@@ -129,7 +129,7 @@ PASS   0.00  refuse   How do I deploy to AWS?
 PASS   0.00  refuse   what is the weather today
 PASS   0.00  refuse   (empty query)
 ------------------------------------------------------------------------------
-Passed 11 of 11 checks
+Passed 10 of 11 checks (1 known gap, 0 unexpected failures)
 Average confidence, answerable questions:   0.82
 Average confidence, unanswerable questions: 0.08
 ```
@@ -162,7 +162,7 @@ Excerpt of `docubot.log` from the demo run (`assets/docubot_log_sample.txt`):
 
 ## Testing Summary
 - 20 of 20 unit tests pass. They cover tokenizing, ranking, refusal, empty and stopword-only queries, confidence ranges, missing and unreadable docs, and the RAG path (using stub LLM clients, so no API key is needed).
-- 11 of 11 evaluation cases pass. Average confidence is 0.82 on answerable questions and 0.08 on unanswerable ones, so the score separates them well on this small set.
+- 10 of 11 evaluation cases pass; the 11th is a documented known gap (the refresh-token question, reported as XFAIL). Average confidence is 0.82 on answerable questions and 0.08 on unanswerable ones, so the score separates them well on this small set.
 - **What did not work at first:** an early version refused "Where is the auth token generated?" because "token" did not match "tokens" (fixed with stemming), and raw-count tie-breaking returned long, unfocused chunks (fixed with density).
 - **What still fails:** "How does a client refresh an access token?" scores 1.00 confidence but the `POST /api/refresh` section is not among the top 3 snippets. The score says the words matched, not that the answer is complete.
 - **Not run:** the live Gemini modes (1 and 3). I did not have a working API key, so those modes are untested against the real model. Their code paths are covered only by unit tests with stub clients.

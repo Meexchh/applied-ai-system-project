@@ -68,7 +68,7 @@ Retrieval-only results I verified (top snippet per query). Naive LLM and RAG col
 
 **Describe at least two concrete failure cases you observed.**
 
-> **Failure case 1:** Question: "How does a client refresh an access token?" Retrieval returned the Client Workflow paragraph and two JSON response blocks, but not the `POST /api/refresh` section. The answer is partially present but incomplete. It should have ranked the refresh endpoint section first. The cause is that the section matches few query words ("client" and "access" are not in it).
+> **Failure case 1:** Question: "How does a client refresh an access token?" Retrieval returned the Client Workflow paragraph and two JSON response blocks, but not the `POST /api/refresh` section. The answer is partially present but incomplete. It should have ranked the refresh endpoint section first. The cause is that the section matches few query words ("client" and "access" are not in it)."The Client Workflow snippet does mention calling /api/refresh, but the dedicated POST /api/refresh section is not retrieved, so the reader gets a pointer without the endpoint details."
 
 > **Failure case 2:** Question: "Which endpoint lists all users?" The correct paragraph ranks first, but unrelated chunks (for example one about a user "listed as admin") also pass the 2-word threshold and are returned. Extra snippets can confuse a reader, and in RAG mode they give the LLM irrelevant context.
 
@@ -119,7 +119,7 @@ Run with `python eval_harness.py` and `python -m unittest -v` (no API key needed
 | Check | Criteria | Result |
 |-------|----------|--------|
 | Unit tests | Tokenizing, ranking, refusal, empty input, confidence range, missing/unreadable docs, RAG with stub LLM | 20 of 20 pass |
-| Answerable questions (7) | Expected file in top 3 (top 1 for most) | 7 of 7 pass |
+| Answerable questions (7) | Expected file in top 3 (top 1 for most); the refresh-token case must also return the `POST /api/refresh` section | 6 of 7 pass, 1 known gap (refresh-token section) |
 | Unanswerable questions (4: payment processing, AWS, weather, empty query) | Must refuse | 4 of 4 pass |
 | Average confidence | Answerable vs unanswerable | 0.82 vs 0.08 |
 | Live Gemini modes (1 and 3) | Grounded answers from real model | Not run (no API key) |
@@ -158,6 +158,6 @@ The evaluation set is small (11 cases) and was written by me against the same do
 
 I used an AI coding assistant for design and implementation, and checked its work by running it.
 
-- **Suggestion I accepted:** splitting docs into paragraph chunks with an inverted index, and refusing when the best chunk matches fewer than 2 query words. I accepted it because it was simple enough to explain line by line and it fixed the "whole file returned" problem from the lab. The tests and the evaluation harness confirmed the refusals work (4 of 4 unanswerable questions refused, 7 of 7 answerable ones answered).
+"(4 of 4 unanswerable questions refused, 6 of 7 answerable ones fully retrieved, with the refresh-token section as a documented gap)".
 - **Suggestion I changed rather than accepting as written:** the first version compared words by their first 5 letters and broke ties by raw word count. Testing showed that "list" and "lists" did not match, and that long merged chunks outranked short, focused ones. I changed it to 4-letter stemming and a match-density tie-breaker. The original was not nonsense, but it was a poor fit for this corpus.
 - **Where I held a line:** when I could not get a Gemini key, I chose not to fill in Modes 1 and 3 with made-up outputs. The model card and README say plainly that those modes were not run.
