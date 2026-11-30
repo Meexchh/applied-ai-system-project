@@ -16,7 +16,9 @@ The Mermaid source is in [`diagrams/architecture.mmd`](diagrams/architecture.mmd
 3. **Scoring and confidence:** chunks are ranked by distinct matching query words plus a density tie-breaker. Confidence is the fraction of meaningful query words found in the best chunk.
 4. **Guardrail:** if the best chunk matches fewer than 2 query words, DocuBot refuses. In RAG mode the LLM is never called on a refusal.
 5. **Output:** retrieval-only mode shows the top 3 snippets with their confidence; RAG mode sends only those snippets to Gemini with instructions to answer from them alone.
-6. **Human check and testing:** the user is expected to verify the cited file, and the tests and eval harness check the guardrail and confidence behavior automatically. Every decision is logged to `docubot.log`.
+5. **Output:** Mode 2 (retrieval only) shows the top 3 snippets with their confidence. Mode 3 (RAG) sends only those snippets to Gemini with instructions to answer from them alone. Mode 1 (naive LLM) is the baseline: it sends only the question to Gemini with no docs and no guardrail, and the other two modes are compared against it.
+6. **Failure handling:** with no `GEMINI_API_KEY`, modes 1 and 3 report that they are unavailable and retrieval-only still works. If a Gemini call fails, the error is caught and a message is returned instead of crashing.
+7. **Human check and testing:** the user is expected to verify the cited file, and the tests and eval harness check the guardrail and confidence behavior automatically. Every decision is logged to `docubot.log`.
 
 ## Setup Instructions
 ```bash
