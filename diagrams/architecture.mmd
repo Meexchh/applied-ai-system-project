@@ -4,7 +4,7 @@ flowchart TD
     V -- yes --> T[Tokenize + stem<br/>drop stopwords]
 
     subgraph Indexing [Indexing - once at startup]
-        D[(docs/*.md, *.txt)] --> L[Load documents<br/>fallback corpus if missing]
+        D[("docs/*.md, *.txt")] --> L[Load documents<br/>fallback corpus if missing]
         L --> C[Split into paragraph chunks<br/>keep headings, tables, lists]
         C --> I[(Inverted index<br/>word to chunk ids)]
     end
