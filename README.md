@@ -184,3 +184,8 @@ diagrams/           Mermaid architecture source
 assets/             rendered diagram and saved run output
 model_card.md       reflection, limitations, ethics
 ```
+## Portfolio Reflection
+
+**GitHub:** https://github.com/Meexchh/applied-ai-system-project
+
+This project shows that I treat reliability as part of building an AI system, not as something added at the end. DocuBot's most important feature is when it refuses to answer: a confidence score and a guardrail stop weak matches from reaching the user or the LLM, because a documentation bot that confidently invents an endpoint is worse than no bot. I built the checks first and let them find the bugs. A plural/singular mismatch made a basic question get refused, and raw word counts let long chunks beat focused ones, so I fixed both with 4-letter stemming and a density tie-breaker. Near the end, my own harness was passing a case that my README said failed, because it only checked for the right file, not the right section. I tightened the check, and it now reports that gap as a known failure instead of hiding it. I also chose not to fill in outputs for the Gemini modes I couldn't run, and documented that plainly. Together, these choices show how I want to work as an AI engineer: build the guardrails, measure what the system does, and report its limits honestly.
