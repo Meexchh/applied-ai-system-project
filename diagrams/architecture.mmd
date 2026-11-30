@@ -21,6 +21,7 @@ flowchart TD
     M -- 2. Retrieval only --> OUT1[Show snippets<br/>with confidence]
     M -- 3. RAG --> LLM[Gemini: answer using<br/>only these snippets]
     LLM --> OUT2[Short answer<br/>citing files]
+    LLM -- call fails or no API key --> OUT1
 
     OUT1 --> H([Human reads answer<br/>and checks cited file])
     OUT2 --> H
