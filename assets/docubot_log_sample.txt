@@ -1,0 +1,4 @@
+2026-11-30 02:51:14,103 INFO Indexed 4 documents into 68 chunks (345 index words)
+2026-11-30 02:51:14,104 INFO mode=retrieval query='Where is the auth token generated?' confidence=1.00 files=['AUTH.md', 'AUTH.md', 'AUTH.md'] decision=answer (answered from retrieved snippets)
+2026-11-30 02:51:14,104 INFO mode=retrieval query='Which endpoint lists all users?' confidence=0.67 files=['API_REFERENCE.md', 'DATABASE.md', 'DATABASE.md'] decision=answer (answered from retrieved snippets)
+2026-11-30 02:51:14,104 INFO mode=retrieval query='How do I deploy to AWS?' confidence=0.00 files=[] decision=refuse (no chunk shares a word with the query)

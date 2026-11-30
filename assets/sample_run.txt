@@ -1,0 +1,64 @@
+============================================================
+Question: Where is the auth token generated?
+
+(confidence: 1.00, high)
+
+---
+[AUTH.md]
+## Token Generation
+Tokens are created by the `generate_access_token` function in the `auth_utils.py` module. The function takes a user ID and returns a signed JSON Web Token string.
+
+---
+[AUTH.md]
+# Authentication Guide
+This document explains how authentication works in the sample application. It covers token generation, required environment variables, and the expected client workflow.
+
+---
+[AUTH.md]
+## Environment Variables
+The authentication system depends on two variables:
+
+- `AUTH_SECRET_KEY`  
+  A secret string used to sign all access tokens. Must be long and unpredictable.
+
+- `TOKEN_LIFETIME_SECONDS`  
+  Controls how long a generated token remains valid. Defaults to 3600 seconds if not set.
+
+
+============================================================
+Question: Which endpoint lists all users?
+
+(confidence: 0.67, medium)
+
+---
+[API_REFERENCE.md]
+### GET /api/users
+Returns a list of all users. Only accessible to admins.
+
+---
+[DATABASE.md]
+A user listed as admin automatically has full access to the project.
+
+---
+[DATABASE.md]
+## Query Helpers
+The `db.py` module exposes several helpful functions:
+
+- `get_user_by_id(user_id)`  
+Returns a dictionary with user details or None if not found.
+
+- `get_all_users()`  
+Returns a list of all user records.
+
+- `get_projects_for_user(user_id)`  
+Returns all projects where the user has at least viewer access.
+
+- `get_project_details(project_id)`  
+Returns a single project record, including its metadata.
+
+
+============================================================
+Question: How do I deploy to AWS?
+
+I do not know based on these docs.
+

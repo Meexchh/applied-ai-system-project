@@ -1,0 +1,34 @@
+flowchart TD
+    U([Developer question]) --> V{Valid query?<br/>non-empty, has<br/>meaningful words}
+    V -- no --> R[Refuse:<br/>I do not know based on these docs.]
+    V -- yes --> T[Tokenize + stem<br/>drop stopwords]
+
+    subgraph Indexing [Indexing - once at startup]
+        D[(docs/*.md, *.txt)] --> L[Load documents<br/>fallback corpus if missing]
+        L --> C[Split into paragraph chunks<br/>keep headings, tables, lists]
+        C --> I[(Inverted index<br/>word to chunk ids)]
+    end
+
+    T --> S[Look up candidate chunks<br/>in the index]
+    I --> S
+    S --> SC[Score chunks<br/>distinct matches + density]
+    SC --> CF[Confidence =<br/>matched words / query words]
+    CF --> G{Guardrail:<br/>best chunk matches at<br/>least 2 query words?}
+    G -- no --> R
+    G -- yes --> TOP[Top 3 snippets<br/>+ confidence label]
+
+    TOP --> M{Mode}
+    M -- 2. Retrieval only --> OUT1[Show snippets<br/>with confidence]
+    M -- 3. RAG --> LLM[Gemini: answer using<br/>only these snippets]
+    LLM --> OUT2[Short answer<br/>citing files]
+
+    OUT1 --> H([Human reads answer<br/>and checks cited file])
+    OUT2 --> H
+    R --> H
+
+    SC -.-> LOG[(docubot.log<br/>query, confidence, decision)]
+    G -.-> LOG
+    LLM -.-> LOG
+
+    TST[[Unit tests +<br/>eval_harness.py<br/>pass/fail on 11 cases]] -.-> G
+    TST -.-> CF
