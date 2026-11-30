@@ -22,6 +22,9 @@ flowchart TD
     M -- 3. RAG --> LLM[Gemini: answer using<br/>only these snippets]
     LLM --> OUT2[Short answer<br/>citing files]
     LLM -- API call fails --> ERR[Error message returned,<br/>app keeps running]
+    OUT1 --> H([Human reads answer<br/>and checks cited file])
+    OUT2 --> H
+    R --> H
     ERR --> H
     M -- 3. RAG but no API key --> NOKEY[RAG unavailable message,<br/>retrieval only still works]
         NOKEY --> H
